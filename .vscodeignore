@@ -7,3 +7,5 @@ tsconfig.json
 **/*.ts
 !src/history/webview/**
 node_modules/**
+docs/**
+package-lock.json
