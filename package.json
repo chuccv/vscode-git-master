@@ -1,0 +1,61 @@
+{
+  "name": "vscode-git-master",
+  "displayName": "Git Master",
+  "description": "PhpStorm-style Git management: Blame + File/Line History",
+  "version": "0.1.0",
+  "publisher": "chuccv",
+  "engines": { "vscode": "^1.75.0" },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "gitMaster.toggleAnnotate", "title": "Git Master: Toggle Annotate (Blame)" },
+      { "command": "gitMaster.showFileHistory", "title": "Git Master: Show File History" },
+      { "command": "gitMaster.showLineHistory", "title": "Git Master: Show History for Selection" },
+      { "command": "gitMaster.openCommitDetail", "title": "Git Master: Open Commit Diff" },
+      { "command": "gitMaster.copyHash", "title": "Git Master: Copy Commit Hash" }
+    ],
+    "keybindings": [
+      { "command": "gitMaster.toggleAnnotate", "key": "ctrl+alt+a", "mac": "cmd+alt+a", "when": "editorTextFocus" },
+      { "command": "gitMaster.showFileHistory", "key": "ctrl+alt+h", "mac": "cmd+alt+h", "when": "editorTextFocus" },
+      { "command": "gitMaster.showLineHistory", "key": "ctrl+alt+shift+h", "mac": "cmd+alt+shift+h", "when": "editorTextFocus && editorHasSelection" }
+    ],
+    "menus": {
+      "editor/context": [
+        { "command": "gitMaster.showLineHistory", "when": "editorHasSelection", "group": "gitMaster@1" }
+      ],
+      "editor/lineNumber/context": [
+        { "command": "gitMaster.toggleAnnotate", "group": "gitMaster@1" }
+      ],
+      "explorer/context": [
+        { "command": "gitMaster.showFileHistory", "when": "resourceScheme == file", "group": "gitMaster@1" }
+      ]
+    },
+    "views": {
+      "panel": [
+        { "id": "gitMasterHistory", "name": "Git History", "type": "webview" }
+      ]
+    },
+    "configuration": {
+      "title": "Git Master",
+      "properties": {
+        "gitMaster.annotate.followRenames": { "type": "boolean", "default": true, "description": "Use --follow when blaming renamed files" },
+        "gitMaster.annotate.dateFormat": { "type": "string", "default": "dd/MM/yy", "description": "Date format in annotation column (dd/MM/yy or MM/dd/yy)" },
+        "gitMaster.history.pageSize": { "type": "number", "default": 100, "description": "Commits per page in history panel" }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^18.x",
+    "@types/vscode": "^1.75.0",
+    "typescript": "^5.x"
+  },
+  "dependencies": {
+    "simple-git": "^3.x"
+  }
+}
